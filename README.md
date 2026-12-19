@@ -18,7 +18,7 @@ Apesar de bases semelhantes estarem disponíveis em plataformas como o **Kaggle*
 
 ---
 
-### Notebook Google Colab
+## Notebook Google Colab
 
 O notebook do projeto encontra-se na pasta `notebook/`, estando também disponível no [Google Colab](https://colab.research.google.com/drive/1pWWJ-9ZM3BOPrKZfV8aoEzXgGYjKVoUA?usp=sharing) e contém as etapas conforme solicitado nos requisitos do MVP:
 
@@ -64,7 +64,7 @@ Clone o repositório ou faça o download do arquivo compactado e extraia os arqu
 ```
 O projeto foi desenvolvido com o uso de ambientes virtuais do tipo [virtualenv](https://virtualenv.pypa.io/en/latest/installation.html). Recomenda-se que se faça o mesmo.
 
-### 1. Executando o Back-End (API)
+### - Executando o Back-End (API)
 
 Abra o terminal na raiz do projeto e entre na pasta do Back-End (`backend/`). Execute os comandos abaixo de acordo com o seu sistema operacional para criar e ativar o ambiente virtual:
 
@@ -104,7 +104,7 @@ As rotas integradas ao sistema são:
 - `GET /historico` — Retorna a lista de todas as predições registradas no histórico.
 - `DELETE /del_historico/<id>` — Remove um registro específico do histórico pelo seu ID.
 
-### 2. Executando os Testes Automatizados (PyTest)
+### - Executando os Testes Automatizados (PyTest)
 
 Ainda dentro da pasta `backend/` com o ambiente virtual ativado, execute:
 
@@ -112,7 +112,7 @@ Ainda dentro da pasta `backend/` com o ambiente virtual ativado, execute:
 pytest -v
 ```
 
-### 3. Executando o Front-End
+### - Executando o Front-End
 
 Com o servidor Back-End em execução na porta `5000`, acesse a pasta `frontend/` e abra o arquivo `index.html` diretamente no navegador (ou utilize uma extensão como o *Live Server* no VS Code).
 
