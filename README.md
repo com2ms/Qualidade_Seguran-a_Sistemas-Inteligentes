@@ -39,27 +39,28 @@ Clone o repositório ou faça o download do arquivo compactado e extraia os arqu
 
 ```text
 /MVP_Qualidade_Software_PRF_SP/
-├── README.md                                           # Documentação geral
-├── datasets/                                           # Dados PRF (SP)
-│   ├── acidentes2025_SP.csv                            # Dados brutos SP
-│   └── acidentes_sp_risco_individual_tratado.csv       # Dados tratados                              
-├── notebook/                                           # Análise e treino ML
-├── backend/                                            # API Flask e testes
-│   ├── README.md                                       # Docs do back-end
-│   ├── app.py                                          # Rotas da API Flask
-│   ├── pytest.ini                                      # Config do PyTest
-│   ├── requirements.txt                                # Dependências
-│   ├── test_modelo.py                                  # Testes do modelo
-│   ├── banco_de_dados/                                 # SQLite (gerado ao rodar)
-│   ├── ml_arquivos/                                    # .pkl, teste e artefatos
-│   ├── model/                                          # Modelos SQLAlchemy
-│   ├── predicao/                                       # Inferência SVM
-│   └── schemas/                                        # Schemas Pydantic
-└── frontend/                                           # Interface web
-    ├── README.md                                       # Docs do front-end
-    ├── index.html                                      # Página principal
-    ├── style.css                                       # Estilos e layout
-    └── script.js                                       # Consumo da API
+├── README.md                                               # Documentação geral
+├── datasets/                                               # Dados PRF (SP)
+│   ├── acidentes2025_SP.csv                                # Dados brutos SP
+│   └── acidentes_sp_risco_individual_tratado.csv           # Dados tratados                              
+├── notebook/ 
+│   └── Notebook_MVP_Qualidade_Versão_Final_Entrega.ipynb   # Notebook Google Colab (Relatório do Projeto)
+├── backend/                                                # API Flask e testes
+│   ├── README.md                                           # Docs do back-end
+│   ├── app.py                                              # Rotas da API Flask
+│   ├── pytest.ini                                          # Config do PyTest
+│   ├── requirements.txt                                    # Dependências
+│   ├── test_modelo.py                                      # Testes do modelo
+│   ├── banco_de_dados/                                     # SQLite (gerado ao rodar)
+│   ├── ml_arquivos/                                        # .pkl, teste e artefatos
+│   ├── model/                                              # Modelos SQLAlchemy
+│   ├── predicao/                                           # Inferência SVM
+│   └── schemas/                                            # Schemas Pydantic
+└── frontend/                                               # Interface web
+    ├── README.md                                           # Docs do front-end
+    ├── index.html                                          # Página principal
+    ├── style.css                                           # Estilos e layout
+    └── script.js                                           # Consumo da API
 ```
 O projeto foi desenvolvido com o uso de ambientes virtuais do tipo [virtualenv](https://virtualenv.pypa.io/en/latest/installation.html). Recomenda-se que se faça o mesmo.
 
