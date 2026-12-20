@@ -52,7 +52,7 @@ Clone o repositório ou faça o download do arquivo compactado e extraia os arqu
 │   ├── requirements.txt                                    # Dependências
 │   ├── test_modelo.py                                      # Testes PyTest
 │   ├── banco_de_dados/                                     # SQLite (disponível no repositório, mas pode ser gerado ao rodar a aplicação)
-│   ├── ml_arquivos/                                        # .pkl, teste e artefatos
+│   ├── ml_arquivos/                                        # .pkl, teste e artefatos (ao rodar o Notebook Google Colab é gerada uma versão zip de pasta com mesmos arquivos)
 │   ├── model/                                              # Modelos SQLAlchemy
 │   ├── predicao/                                           # Carrega o modelo (joblib), aplica encoding e faz inferência
 │   └── schemas/                                            # Schemas Pydantic
