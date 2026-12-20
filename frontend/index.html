@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MVP da Sprint Qualidade de Software, Segurança e Sistemas Inteligentes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- BARRA SUPERIOR -->
+  <header class="main-header">
+    <nav class="nav-container">
+      <div class="logo">
+        <span class="logo-icon"></span>
+        <span>MVP Qualidade de Software, Segurança e Sistemas Inteligentes</span>
+      </div>
+
+      <!-- MENU "SOBRE O PROJETO" COM POP-UP -->
+      <div class="sobre-wrapper">
+        <button type="button" id="btn-nav-sobre" class="btn-nav" aria-expanded="false">
+          Sobre o Projeto
+        </button>
+        <div id="popover-sobre" class="sobre-popover" role="tooltip">
+          <h3>Sobre o Projeto</h3>
+          <p>
+            Aplicação desenvolvida como <strong>MVP da Sprint Qualidade de Software, Segurança e Sistemas Inteligentes</strong>.
+          </p>
+          <p>
+            O objetivo deste projeto é treinar um <strong>modelo de <em>Machine Learning</em> para um problema de classificação</strong> capaz de prever se uma pessoa envolvida num acidente saiu <strong>ilesa (sem ferimentos)</strong> ou foi <strong>vítima de lesões (leves, graves ou óbito)</strong> a partir de <strong>características do período do dia, condições climáticas, infraestrutura da via, dinâmica do acidente, tipo de veículo, papel do envolvido e perfil etário</strong>.
+          </p>
+          <p class="sobre-destaque">
+            <strong>Modelo em produção: SVM Otimizado</strong>, com 77,79% de acurácia no conjunto de teste e aprovado na validação com <em>PyTest</em> (limiar mínimo de 77%).
+          </p>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Preditor de Risco Individual em Acidentes</h1>
+      <p>Informe as características do sinistro, do veículo e do envolvido para prever sua condição (<strong>Ileso</strong> ou <strong>Vítima</strong>) em caso de acidente.</p>
+    </header>
+
+    <form id="form-predicao">
+      <div class="grupos-grid">
+        <!-- Grupo 1: Contexto Ambiental e Climático -->
+        <fieldset class="grupo-campos">
+          <legend>Contexto Ambiental e Climático</legend>
+          <div class="grid">
+            <div class="campo">
+              <label for="periodo_dia">Período do Dia</label>
+              <select id="periodo_dia" required>
+                <option value="Pleno dia" selected>Pleno dia</option>
+                <option value="Plena Noite">Plena Noite</option>
+                <option value="Anoitecer">Anoitecer</option>
+                <option value="Amanhecer">Amanhecer</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="condicao_metereologica">Condição Meteorológica</label>
+              <select id="condicao_metereologica" required>
+                <option value="Céu Claro / Sol" selected>Céu Claro / Sol</option>
+                <option value="Nublado">Nublado</option>
+                <option value="Chuva / Garoa">Chuva / Garoa</option>
+                <option value="Nevoeiro / Neblina">Nevoeiro / Neblina</option>
+                <option value="Vento / Granizo">Vento / Granizo</option>
+                <option value="Ignorado">Ignorado</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Grupo 2: Infraestrutura da Via -->
+        <fieldset class="grupo-campos">
+          <legend>Infraestrutura e Traçado da Via</legend>
+          <div class="grid">
+            <div class="campo">
+              <label for="tipo_pista">Tipo de Pista</label>
+              <select id="tipo_pista" required>
+                <option value="Pista Dupla / Múltipla" selected>Pista Dupla / Múltipla</option>
+                <option value="Pista Simples">Pista Simples</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="trecho_via">Traçado da Via</label>
+              <select id="trecho_via" required>
+                <option value="Trecho Reto" selected>Trecho Reto</option>
+                <option value="Trecho Curvo">Trecho Curvo</option>
+                <option value="Cruzamento">Cruzamento</option>
+                <option value="Outros (Rotatória, Ponte, Túnel)">Outros (Rotatória, Ponte, Túnel)</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="uso_solo">Uso do Solo</label>
+              <select id="uso_solo" required>
+                <option value="Urbano" selected>Urbano</option>
+                <option value="Rural">Rural</option>
+                <option value="Não Informado">Não Informado</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Grupo 3: Dinâmica do Acidente -->
+        <fieldset class="grupo-campos">
+          <legend>Dinâmica da Ocorrência</legend>
+          <div class="grid">
+            <div class="campo">
+              <label for="tipo_acidente">Tipo de Acidente</label>
+              <select id="tipo_acidente" required>
+                <option value="Colisão Traseira" selected>Colisão Traseira</option>
+                <option value="Colisão Lateral">Colisão Lateral</option>
+                <option value="Colisão Transversal">Colisão Transversal</option>
+                <option value="Colisão Frontal">Colisão Frontal</option>
+                <option value="Engavetamento">Engavetamento</option>
+                <option value="Saída de Pista / Choque Objeto">Saída de Pista / Choque Objeto</option>
+                <option value="Capotamento / Tombamento">Capotamento / Tombamento</option>
+                <option value="Queda / Atropelamento">Queda / Atropelamento</option>
+                <option value="Outros (Incêndio, Derramamento, Danos Eventuais)">Outros (Incêndio, Derramamento, Danos Eventuais)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Grupo 4: Veículos Envolvidos -->
+        <fieldset class="grupo-campos">
+          <legend>Veículos Envolvidos</legend>
+          <div class="grid">
+            <div class="campo">
+              <label for="tipo_veiculo">Tipo de Veículo / Condição</label>
+              <select id="tipo_veiculo" required>
+                <option value="Automóvel" selected>Automóvel</option>
+                <option value="Camionete / Utilitário">Camionete / Utilitário</option>
+                <option value="Motocicleta / Motoneta">Motocicleta / Motoneta</option>
+                <option value="Caminhão / Carreta">Caminhão / Carreta</option>
+                <option value="Ônibus / Micro-ônibus">Ônibus / Micro-ônibus</option>
+                <option value="Bicicleta">Bicicleta</option>
+                <option value="Pedestre">Pedestre</option>
+                <option value="Veículo Não Informado">Veículo Não Informado</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="multiplos_veiculos">Múltiplos Veículos Envolvidos?</label>
+              <select id="multiplos_veiculos" required>
+                <option value="1" selected>Sim - 2 ou mais veículos</option>
+                <option value="0">Não - veículo único</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Grupo 5: Perfil da Pessoa Envolvida -->
+        <fieldset class="grupo-campos grupo-full">
+          <legend>Perfil da Pessoa Envolvida</legend>
+          <div class="grid">
+            <div class="campo">
+              <label for="papel_envolvido">Papel do Envolvido</label>
+              <select id="papel_envolvido" required>
+                <option value="Condutor" selected>Condutor</option>
+                <option value="Passageiro">Passageiro</option>
+                <option value="Pedestre">Pedestre</option>
+                <option value="Outros (Testemunha, Cavaleiro)">Outros (Testemunha, Cavaleiro)</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="faixa_etaria_risco">Faixa Etária</label>
+              <select id="faixa_etaria_risco" required>
+                <option value="Menor (<18)">Menor (&lt;18)</option>
+                <option value="Jovem (18-29)">Jovem (18-29)</option>
+                <option value="Adulto (30-59)" selected>Adulto (30-59)</option>
+                <option value="Idoso (60+)">Idoso (60+)</option>
+                <option value="Não Informada">Não Informada</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <button type="submit" id="btn-prever">Realizar Predição</button>
+    </form>
+
+    <section id="resultado-box" class="resultado oculto">
+      <h2>Resultado da Classificação</h2>
+      <p id="resultado-classe" class="badge"></p>
+      <button type="button" id="btn-fechar-resultado" class="btn-fechar-resultado">Fechar</button>
+    </section>
+
+    <section class="historico-box">
+      <div class="historico-header">
+        <h2>Histórico de Predições Salvas</h2>
+        <button type="button" id="btn-atualizar-historico" class="btn-secundario">Atualizar</button>
+      </div>
+      <div class="tabela-wrapper">
+        <table id="tabela-historico">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Acidente / Via</th>
+              <th>Veículo / Papel</th>
+              <th>Faixa Etária</th>
+              <th>Resultado</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-historico">
+            <tr>
+              <td colspan="6" class="texto-centro">Nenhuma predição registrada ainda.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="controle-expansao" class="expansao-wrapper oculto">
+        <button type="button" id="btn-expandir-historico" class="btn-expandir"></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ ACADÊMICO FIXO -->
+  <footer class="main-footer">
+    <p>&copy; 2026 &bull; MVP Qualidade de Software, Segurança e Sistemas Inteligentes &bull; Emmanuel Soares Santos</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
