@@ -19,10 +19,10 @@ Certifique-se apenas de que a pasta `frontend/` contém os seguintes arquivos:
 
 ```text
 /frontend/
-├── README.md   # Documentação do Front-End
-├── index.html  # Estrutura principal da interface
-├── style.css   # Estilos, grid responsivo e pop-up
-└── script.js   # Integração com a API e histórico
+├── README.md         # Documentação do Front-End
+├── index.html        # Estrutura principal da interface
+├── style.css         # Estilos
+└── script.js         # Integração com a API
 ```
 
 ### Passo a passo para execução
