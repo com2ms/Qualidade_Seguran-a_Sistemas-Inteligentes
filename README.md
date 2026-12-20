@@ -51,10 +51,10 @@ Clone o repositório ou faça o download do arquivo compactado e extraia os arqu
 │   ├── pytest.ini                                          # Config do PyTest
 │   ├── requirements.txt                                    # Dependências
 │   ├── test_modelo.py                                      # Testes do modelo
-│   ├── banco_de_dados/                                     # SQLite (gerado ao rodar)
+│   ├── banco_de_dados/                                     # SQLite (disponível no repositório, mas pode ser gerado ao rodar a aplicação)
 │   ├── ml_arquivos/                                        # .pkl, teste e artefatos
 │   ├── model/                                              # Modelos SQLAlchemy
-│   ├── predicao/                                           # Inferência SVM
+│   ├── predicao/                                           # Carrega o modelo (joblib), aplica encoding e faz inferência.
 │   └── schemas/                                            # Schemas Pydantic
 └── frontend/                                               # Interface web
     ├── README.md                                           # Docs do front-end
